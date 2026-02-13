@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brenno do Corte | Agendamento Online</title>
+    <style>
+        :root { --gold: #d4af37; --dark: #121212; --gray: #1e1e1e; }
+        body { background: var(--dark); color: white; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 20px; margin: 0; }
+        header { padding: 40px 0; border-bottom: 2px solid var(--gold); margin-bottom: 30px; }
+        h1 { margin: 0; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); font-size: 1.8rem; }
+        .container { background: var(--gray); padding: 25px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333; }
+        label { display: block; text-align: left; margin-top: 15px; color: var(--gold); font-size: 0.9rem; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: 1px solid #444; background: #121212; color: white; box-sizing: border-box; }
+        button { width: 100%; margin-top: 30px; padding: 15px; background: var(--gold); color: black; border: none; border-radius: 8px; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        button:hover { background: white; }
+        footer { margin-top: 40px; font-size: 0.8rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BRENNO DO CORTE</h1>
+    <p style="color: #aaa;">Estilo com precisão e rapidez.</p>
+</header>
+
+<div class="container">
+    <form id="formAgendar">
+        <label>NOME COMPLETO</label>
+        <input type="text" id="nome" placeholder="Seu nome" required>
+
+        <label>SERVIÇO</label>
+        <select id="servico">
+            <option>Corte Degradê - R$ 50</option>
+            <option>Corte + Barba - R$ 80</option>
+            <option>Barba Completa - R$ 40</option>
+            <option>Sobrancelha - R$ 15</option>
+        </select>
+
+        <label>DATA E HORÁRIO</label>
+        <input type="datetime-local" id="dataHora" required>
+
+        <label>PAGAMENTO</label>
+        <select id="pagamento">
+            <option>Presencial (No local)</option>
+            <option>Pix Antecipado</option>
+        </select>
+
+        <button type="submit" id="btn">CONFIRMAR AGENDAMENTO</button>
+    </form>
+</div>
+
+<footer>
+    &copy; 2026 Brenno do Corte.
+</footer>
+
+<script>
+    const URL_APP = "https://script.google.com/macros/s/AKfycbzvsdoLXNV4C2qDdSwRZ5cClgzevGSYdW5vTvULZFLI4fuqEy94jICoq8Q463GDwLA_/exec"; 
+
+    document.getElementById('formAgendar').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn');
+        btn.innerText = "RESERVANDO...";
+        btn.disabled = true;
+
+        const dados = {
+            nome: document.getElementById('nome').value,
+            servico: document.getElementById('servico').value,
+            dataHora: document.getElementById('dataHora').value,
+            pagamento: document.getElementById('pagamento').value
+        };
+
+        try {
+            // Envio para o seu Google Script
+            await fetch(URL_APP, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                body: JSON.stringify(dados) 
+            });
+            
+            alert("✅ AGENDADO COM SUCESSO!\nBrenno te espera no horário marcado.");
+            location.reload();
+            
+        } catch (err) {
+            alert("Ocorreu um erro, mas os dados podem ter sido enviados. Verifique seu e-mail.");
+            btn.disabled = false;
+            btn.innerText = "TENTAR NOVAMENTE";
+        }
+    };
+</script>
+
+</body>
+</html>
